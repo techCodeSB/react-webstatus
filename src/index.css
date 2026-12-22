@@ -1,41 +1,57 @@
-* {
+
+.react-webstatus,
+.react-webstatus * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-main {
+.react-webstatus {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   min-height: 100vh;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
 }
 
-.main__area {
+.react-webstatus::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  backdrop-filter: blur(30px);
+  background-color: rgba(0, 0, 0, 0.308);
+}
+
+.react-webstatus .main__area {
+  width: min(100%, 470px);
   height: 100%;
   display: flex;
   gap: 10px;
   align-items: center;
 }
 
-.story__box {
+.react-webstatus .story__box {
   height: 100%;
-  width: 370px;
+  flex: 1;
+  min-width: 0;
   background-color: gray;
   position: relative;
 }
 
-.right__btn {
-  background-image: url('/arrow.png');
+.react-webstatus .right__btn {
+  background-image: url('./arrow.png');
 }
 
-.left__btn {
-  background-image: url('/arrow.png');
+.react-webstatus .left__btn {
+  background-image: url('./arrow.png');
   transform: rotate(180deg);
 }
 
-.right__btn,
-.left__btn {
+.react-webstatus .right__btn,
+.react-webstatus .left__btn {
   width: 40px;
   height: 40px;
   border-radius: 100%;
@@ -51,9 +67,10 @@ main {
   background-size: 15px 15px;
   background-repeat: no-repeat;
   background-position: center;
+  cursor: pointer;
 }
 
-.action__btn {
+.react-webstatus .action__btn {
   position: absolute;
   top: 10px;
   left: 0;
@@ -65,7 +82,7 @@ main {
   padding: 5px;
 }
 
-.time__bar__parent {
+.react-webstatus .time__bar__parent {
   position: absolute;
   top: 0;
   left: 0;
@@ -76,7 +93,7 @@ main {
   padding: 5px;
 }
 
-.time__bar {
+.react-webstatus .time__bar {
   position: relative;
   height: 2px;
   border-radius: 10px;
@@ -84,7 +101,7 @@ main {
   overflow: hidden;
 }
 
-.time__bar__runner {
+.react-webstatus .time__bar__runner {
   position: absolute;
   background-color: rgba(211, 211, 211, 0.521);
   height: inherit;
@@ -92,18 +109,18 @@ main {
   width: 100%;
 }
 
-.time__bar__runner.completed {
+.react-webstatus .time__bar__runner.completed {
   background-color: white;
 }
 
-.time__bar__runner.active {
+.react-webstatus .time__bar__runner.active {
   width: 0%;
   background-color: white;
-  animation: progress linear forwards;
+  animation: react-webstatus-progress linear forwards;
   animation-play-state: running;
 }
 
-@keyframes progress {
+@keyframes react-webstatus-progress {
   from {
     width: 0%;
   }
@@ -111,4 +128,63 @@ main {
   to {
     width: 100%;
   }
+}
+
+.react-webstatus .play__pause__icon,
+.react-webstatus .share__icon {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.129);
+  color: white;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.react-webstatus .play__pause__icon:hover,
+.react-webstatus .share__icon:hover {
+  background: rgba(0, 0, 0, 0.129);
+}
+
+.react-webstatus .play__pause__icon:focus-visible,
+.react-webstatus .share__icon:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgb(0 0 0 / 55%);
+}
+
+.react-webstatus .credit__area {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to bottom, transparent, black);
+  color: white;
+  padding: 10px;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+}
+
+:where(.react-webstatus .credit__area) > h1 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+:where(.react-webstatus .credit__area) > p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 85%);
+}
+
+.react-webstatus .credit__area > h1:not(:empty) + p:not(:empty) {
+  margin-top: 6px;
 }
