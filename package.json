@@ -2,6 +2,30 @@
   "name": "react-webstatus",
   "version": "1.0.0",
   "type": "module",
+  "author": {
+    "name": "Sourav",
+    "url": "https://github.com/techCodeSB"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/techCodeSB/react-webstatus.git"
+  },
+  "homepage": "https://github.com/techCodeSB/react-webstatus#readme",
+  "bugs": {
+    "url": "https://github.com/techCodeSB/react-webstatus/issues"
+  },
+  "keywords": [
+    "react",
+    "react-component",
+    "react-stories",
+    "story-viewer",
+    "image-stories",
+    "instagram-stories",
+    "whatsapp-status",
+    "web-status",
+    "slideshow",
+    "image-viewer"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
