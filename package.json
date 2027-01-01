@@ -45,7 +45,7 @@
     "oxlint": "^1.98.0",
     "vite": "^8.4.5"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "React image story viewer with timed progress, playback controls and custom credits.",
   "files": [
     "dist"
